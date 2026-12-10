@@ -1,0 +1,145 @@
+{
+
+"version": 1,
+
+"author": "Jeremiah Goh",
+
+"editor": "wokwi",
+
+"parts": [
+
+{ "type": "wokwi-arduino-nano", "id": "nano", "top": -4.8, "left": -0.5, "attrs": {} },
+
+{ "type": "wokwi-mpu6050", "id": "imu1", "top": 90.22, "left": -36.08, "attrs": {} },
+
+{ "type": "wokwi-gnd", "id": "gnd1", "top": 105.6, "left": 133.8, "attrs": {} },
+
+{
+
+"type": "wokwi-buzzer",
+
+"id": "bz1",
+
+"top": -132,
+
+"left": -36.6,
+
+"attrs": { "volume": "0.1" }
+
+},
+
+{
+
+"type": "wokwi-pushbutton",
+
+"id": "btn1",
+
+"top": -106.2,
+
+"left": 70.2,
+
+"rotate": 90,
+
+"attrs": { "color": "green", "xray": "1" }
+
+},
+
+{
+
+"type": "wokwi-led-strip",
+
+"id": "strip1",
+
+"top": 15.3,
+
+"left": 139.6,
+
+"rotate": 90,
+
+"attrs": { "pixels": "8" }
+
+},
+
+{
+
+"type": "wokwi-led-strip",
+
+"id": "strip2",
+
+"top": 16.9,
+
+"left": 188.4,
+
+"rotate": 270,
+
+"attrs": { "pixels": "8" }
+
+},
+
+{ "type": "wokwi-slide-switch", "id": "sw1", "top": -62.8, "left": 51.1, "attrs": {} },
+
+{ "type": "wokwi-vcc", "id": "vcc2", "top": -124.04, "left": 240, "attrs": {} },
+
+{
+
+"type": "wokwi-pushbutton",
+
+"id": "btn2",
+
+"top": -106.2,
+
+"left": 118.2,
+
+"rotate": 90,
+
+"attrs": { "color": "green", "xray": "1" }
+
+}
+
+],
+
+"connections": [
+
+[ "imu1:GND", "nano:GND.1", "black", [ "h115.28" ] ],
+
+[ "gnd1:GND", "nano:GND.1", "black", [ "v0" ] ],
+
+[ "imu1:VCC", "nano:5V", "red", [ "v-9.6", "h86.48" ] ],
+
+[ "imu1:SCL", "nano:A5", "green", [ "v-19.2", "h76.88" ] ],
+
+[ "imu1:SDA", "nano:A4", "gold", [ "v-28.8", "h76.88" ] ],
+
+[ "bz1:1", "nano:GND.1", "black", [ "v0", "h-86.4", "v201.6", "h172.8", "v-67.2", "h19.2" ] ],
+
+[ "bz1:2", "nano:9", "green", [ "h47.6" ] ],
+
+[ "nano:4", "btn1:2.r", "blue", [ "v0" ] ],
+
+[ "btn1:1.l", "nano:GND.2", "black", [ "v0", "h9.6", "v115.2" ] ],
+
+[ "strip1:VDD.2", "strip2:VDD", "red", [ "v11.2", "h28.8" ] ],
+
+[ "strip1:DOUT", "strip2:DIN", "green", [ "v20.8", "h48.4", "v-9.6" ] ],
+
+[ "strip1:VSS.2", "strip2:VSS", "black", [ "v30.4", "h0.8" ] ],
+
+[ "strip1:VSS", "nano:GND.2", "black", [ "h-8.8", "v57.6", "h-96" ] ],
+
+[ "strip1:DIN", "nano:3", "green", [ "v-28.8", "h-28.4", "v57.6", "h-105.6" ] ],
+
+[ "vcc2:VCC", "strip1:VDD", "red", [ "v0" ] ],
+
+[ "sw1:2", "nano:2", "gold", [ "v9.6", "h48.1" ] ],
+
+[ "sw1:3", "nano:GND.2", "black", [ "v19.2", "h48.2" ] ],
+
+[ "btn2:1.l", "nano:GND.2", "black", [ "v0", "h19.2", "v96", "h-57.6" ] ],
+
+[ "btn2:2.r", "nano:5", "blue", [ "v19.4", "h-57.8" ] ]
+
+],
+
+"dependencies": {}
+
+}
